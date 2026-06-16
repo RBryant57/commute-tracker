@@ -1,0 +1,136 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>New Commute</h1>
+      <p class="subtitle">Enter commute details and one or more legs</p>
+    </div>
+    <button class="btn btn-ghost" (click)="cancel()">✕ Cancel</button>
+  </div>
+
+  <div class="alert-error" *ngIf="error()">{{ error() }}</div>
+
+  <div *ngIf="loading()" class="loading">Loading reference data…</div>
+
+  <form *ngIf="!loading()" [formGroup]="form" (ngSubmit)="save()">
+
+    <!-- Commute header -->
+    <div class="card section-card">
+      <h3 class="section-title">Commute</h3>
+      <div class="form-grid">
+        <div class="field" [class.field-invalid]="form.get('startTime')?.invalid && form.get('startTime')?.touched">
+          <label>Start Time</label>
+          <input type="datetime-local" formControlName="startTime" />
+          <span class="field-error">Required</span>
+        </div>
+        <div class="field" [class.field-invalid]="form.get('endTime')?.invalid && form.get('endTime')?.touched">
+          <label>End Time</label>
+          <input type="datetime-local" formControlName="endTime" />
+          <span class="field-error">Required</span>
+        </div>
+        <div class="field" [class.field-invalid]="form.get('destinationId')?.invalid && form.get('destinationId')?.touched">
+          <label>Destination</label>
+          <select formControlName="destinationId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let d of destinations()" [value]="d.id">{{ d.name }}</option>
+          </select>
+          <span class="field-error">Required</span>
+        </div>
+        <div class="field">
+          <label>Delay (seconds)</label>
+          <input type="number" formControlName="delaySeconds" min="0" />
+        </div>
+        <div class="field field-full">
+          <label>Notes</label>
+          <input formControlName="notes" placeholder="Optional notes…" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Legs -->
+    <div class="legs-section">
+      <div class="legs-header">
+        <span class="legs-label">Commute Legs <span class="leg-count">{{ legs.length }}</span></span>
+        <button type="button" class="btn btn-primary btn-sm" (click)="addLeg()">+ Add Leg</button>
+      </div>
+
+      <div formArrayName="legs">
+        <div class="leg-entry" *ngFor="let leg of legs.controls; let i = index" [formGroupName]="i">
+          <div class="leg-entry-header">
+            <div class="leg-number">{{ i + 1 }}</div>
+            <span class="leg-entry-title">Leg {{ i + 1 }}</span>
+            <button type="button" class="btn-remove" *ngIf="legs.length > 1" (click)="removeLeg(i)" aria-label="Remove leg">✕</button>
+          </div>
+
+          <div class="connector" *ngIf="i < legs.length - 1"></div>
+
+          <div class="form-grid">
+            <div class="field" [class.field-invalid]="leg.get('startTime')?.invalid && leg.get('startTime')?.touched">
+              <label>Start Time</label>
+              <input type="datetime-local" formControlName="startTime" />
+              <span class="field-error">Required</span>
+            </div>
+            <div class="field" [class.field-invalid]="leg.get('endTime')?.invalid && leg.get('endTime')?.touched">
+              <label>End Time</label>
+              <input type="datetime-local" formControlName="endTime" />
+              <span class="field-error">Required</span>
+            </div>
+            <div class="field" [class.field-invalid]="leg.get('routeId')?.invalid && leg.get('routeId')?.touched">
+              <label>Route</label>
+              <select formControlName="routeId">
+                <option value="" disabled>Select…</option>
+                <option *ngFor="let r of routes()" [value]="r.id">{{ r.name }}</option>
+              </select>
+              <span class="field-error">Required</span>
+            </div>
+            <div class="field" [class.field-invalid]="leg.get('destinationId')?.invalid && leg.get('destinationId')?.touched">
+              <label>Destination</label>
+              <select formControlName="destinationId">
+                <option value="" disabled>Select…</option>
+                <option *ngFor="let d of destinations()" [value]="d.id">{{ d.name }}</option>
+              </select>
+              <span class="field-error">Required</span>
+            </div>
+            <div class="field" [class.field-invalid]="leg.get('delayReasonId')?.invalid && leg.get('delayReasonId')?.touched">
+              <label>Delay Reason</label>
+              <select formControlName="delayReasonId">
+                <option value="" disabled>Select…</option>
+                <option *ngFor="let dr of delayReasons()" [value]="dr.id">{{ dr.name }}</option>
+              </select>
+              <span class="field-error">Required</span>
+            </div>
+            <div class="field" [class.field-invalid]="leg.get('fareClassId')?.invalid && leg.get('fareClassId')?.touched">
+              <label>Fare Class</label>
+              <select formControlName="fareClassId">
+                <option value="" disabled>Select…</option>
+                <option *ngFor="let fc of fareClasses()" [value]="fc.id">{{ fc.name }}</option>
+              </select>
+              <span class="field-error">Required</span>
+            </div>
+            <div class="field">
+              <label>Delay (seconds)</label>
+              <input type="number" formControlName="delaySeconds" min="0" />
+            </div>
+            <div class="field field-full">
+              <label>Notes</label>
+              <input formControlName="notes" placeholder="Optional…" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-add-leg" (click)="addLeg()">+ Add another leg</button>
+    </div>
+
+    <!-- Summary bar -->
+    <div class="summary-bar">
+      <span class="summary-stat"><strong>{{ legs.length }}</strong> leg{{ legs.length === 1 ? '' : 's' }}</span>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" (click)="cancel()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : 'Complete Commute' }}
+        </button>
+      </div>
+    </div>
+
+  </form>
+</div>

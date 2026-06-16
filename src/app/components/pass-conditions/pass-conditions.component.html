@@ -1,0 +1,92 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Pass Conditions</h1>
+      <p class="subtitle">{{ conditions().length }} records</p>
+    </div>
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm() ? '✕ Cancel' : '+ New' }}
+    </button>
+  </div>
+
+  <div class="form-panel" *ngIf="showForm()">
+    <h3>{{ editingId() ? 'Edit Pass Condition' : 'New Pass Condition' }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field">
+          <label>Date</label>
+          <input type="datetime-local" formControlName="date" />
+        </div>
+        <div class="field">
+          <label>Route</label>
+          <select formControlName="routeId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let r of routes()" [value]="r.id">{{ r.name }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Minutes (actual)</label>
+          <input type="number" formControlName="minutes" min="0" />
+        </div>
+        <div class="field">
+          <label>Usual Minutes</label>
+          <input type="number" formControlName="usualMinutes" min="0" />
+        </div>
+        <div class="field">
+          <label>Delay Reason</label>
+          <select formControlName="delayReasonId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let d of delayReasons()" [value]="d.id">{{ d.name }}</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label>Notes</label>
+          <input formControlName="notes" placeholder="Optional…" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+          {{ editingId() ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="alert-error" *ngIf="error()">{{ error() }}</div>
+
+  <div class="card" *ngIf="!loading(); else loader">
+    <table class="table" *ngIf="conditions().length; else empty">
+      <thead>
+        <tr>
+          <th class="sortable" (click)="sort('id')">ID <span class="sort-icon">{{ sortIcon('id') }}</span></th>
+          <th class="sortable" (click)="sort('date')">Date <span class="sort-icon">{{ sortIcon('date') }}</span></th>
+          <th class="sortable" (click)="sort('routeId')">Route <span class="sort-icon">{{ sortIcon('routeId') }}</span></th>
+          <th class="sortable" (click)="sort('minutes')">Minutes <span class="sort-icon">{{ sortIcon('minutes') }}</span></th>
+          <th class="sortable" (click)="sort('usualMinutes')">Usual <span class="sort-icon">{{ sortIcon('usualMinutes') }}</span></th>
+          <th>Diff</th>
+          <th class="sortable" (click)="sort('delayReasonId')">Delay Reason <span class="sort-icon">{{ sortIcon('delayReasonId') }}</span></th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of sorted()">
+          <td class="id-cell">{{ c.id }}</td>
+          <td>{{ fmtDate(c.date) }}</td>
+          <td>{{ routeName(c.routeId) }}</td>
+          <td>{{ c.minutes }}m</td>
+          <td>{{ c.usualMinutes }}m</td>
+          <td><span class="pill" [class]="diffClass(c)">{{ diffLabel(c) }}</span></td>
+          <td>{{ delayName(c.delayReasonId) }}</td>
+          <td class="notes-cell">{{ c.notes || '—' }}</td>
+          <td class="actions-cell">
+            <button class="btn btn-sm btn-ghost" (click)="edit(c)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="remove(c.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #empty><div class="empty">No pass conditions found.</div></ng-template>
+  </div>
+  <ng-template #loader><div class="loading">Loading…</div></ng-template>
+</div>

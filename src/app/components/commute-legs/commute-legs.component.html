@@ -1,0 +1,120 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Commute Legs</h1>
+      <p class="subtitle" *ngIf="filterCommuteId()">Commute #{{ filterCommuteId() }} · {{ legs().length }} legs</p>
+      <p class="subtitle" *ngIf="!filterCommuteId()">{{ legs().length }} total records</p>
+    </div>
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm() ? '✕ Cancel' : '+ New Leg' }}
+    </button>
+  </div>
+
+  <div class="form-panel" *ngIf="showForm()">
+    <h3>{{ editingId() ? 'Edit Leg' : 'New Leg' }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field">
+          <label>Start Time</label>
+          <input type="datetime-local" formControlName="startTime" />
+        </div>
+        <div class="field">
+          <label>End Time</label>
+          <input type="datetime-local" formControlName="endTime" />
+        </div>
+        <div class="field">
+          <label>Commute</label>
+          <select formControlName="commuteId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let c of commutes()" [value]="c.id">#{{ c.id }} — {{ fmt(c.startTime) }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Route</label>
+          <select formControlName="routeId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let r of routes()" [value]="r.id">{{ r.name }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Destination</label>
+          <select formControlName="destinationId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let d of destinations()" [value]="d.id">{{ d.name }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Delay Reason</label>
+          <select formControlName="delayReasonId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let dr of delayReasons()" [value]="dr.id">{{ dr.name }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Fare Class</label>
+          <select formControlName="fareClassId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let fc of fareClasses()" [value]="fc.id">{{ fc.name }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Delay (seconds)</label>
+          <input type="number" formControlName="delaySeconds" min="0" />
+        </div>
+        <div class="field field-full">
+          <label>Notes</label>
+          <input formControlName="notes" placeholder="Optional…" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+          {{ editingId() ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="alert-error" *ngIf="error()">{{ error() }}</div>
+
+  <div class="card" *ngIf="!loading(); else loader">
+    <table class="table" *ngIf="legs().length; else empty">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Commute</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Duration</th>
+          <th>Route</th>
+          <th>Destination</th>
+          <th>Delay Reason</th>
+          <th>Delay</th>
+          <th>Fare Class</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let l of legs()">
+          <td class="id-cell">{{ l.id }}</td>
+          <td class="id-cell">#{{ l.commuteId }}</td>
+          <td>{{ fmt(l.startTime) }}</td>
+          <td>{{ fmt(l.endTime) }}</td>
+          <td><span class="pill pill-blue">{{ dur(l.startTime, l.endTime) | duration }}</span></td>
+          <td>{{ routeName(l.routeId) }}</td>
+          <td>{{ destName(l.destinationId) }}</td>
+          <td>{{ delayName(l.delayReasonId) }}</td>
+          <td>{{ l.delaySeconds ? (l.delaySeconds | duration) : '—' }}</td>
+          <td>{{ fareName(l.fareClassId) }}</td>
+          <td class="notes-cell">{{ l.notes || '—' }}</td>
+          <td class="actions-cell">
+            <button class="btn btn-sm btn-ghost" (click)="edit(l)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="remove(l.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #empty><div class="empty">No legs found.</div></ng-template>
+  </div>
+  <ng-template #loader><div class="loading">Loading…</div></ng-template>
+</div>

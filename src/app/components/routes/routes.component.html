@@ -1,0 +1,81 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Routes</h1>
+      <p class="subtitle">{{ routes().length }} routes configured</p>
+    </div>
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm() ? '✕ Cancel' : '+ New Route' }}
+    </button>
+  </div>
+
+  <div class="form-panel" *ngIf="showForm()">
+    <h3>{{ editingId() ? 'Edit Route' : 'New Route' }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field">
+          <label>Name</label>
+          <input formControlName="name" placeholder="e.g. Kent - SE 8th and 405" />
+        </div>
+        <div class="field">
+          <label>Route Number</label>
+          <input formControlName="number" placeholder="0 or bus number" />
+        </div>
+        <div class="field">
+          <label>Route Type</label>
+          <select formControlName="type">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let rt of routeTypes()" [value]="rt.id">{{ rt.name }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Miles</label>
+          <input type="number" formControlName="miles" min="0" step="0.1" />
+        </div>
+        <div class="field field-full">
+          <label>Notes</label>
+          <input formControlName="notes" placeholder="Optional…" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+          {{ editingId() ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="alert-error" *ngIf="error()">{{ error() }}</div>
+
+  <div class="card" *ngIf="!loading(); else loader">
+    <table class="table" *ngIf="routes().length; else empty">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Number</th>
+          <th>Miles</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of routes()">
+          <td class="id-cell">{{ r.id }}</td>
+          <td class="name-cell">{{ r.name }}</td>
+          <td><span class="pill pill-gray">{{ typeName(r.type) }}</span></td>
+          <td>{{ r.number || '—' }}</td>
+          <td>{{ r.miles }} mi</td>
+          <td class="notes-cell">{{ r.notes || '—' }}</td>
+          <td class="actions-cell">
+            <button class="btn btn-sm btn-ghost" (click)="edit(r)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="remove(r.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #empty><div class="empty">No routes found.</div></ng-template>
+  </div>
+  <ng-template #loader><div class="loading">Loading…</div></ng-template>
+</div>

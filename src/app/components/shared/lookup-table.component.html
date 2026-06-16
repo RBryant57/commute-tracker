@@ -1,0 +1,62 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>{{ title }}</h1>
+      <p class="subtitle">{{ items().length }} records</p>
+    </div>
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm() ? '✕ Cancel' : '+ New' }}
+    </button>
+  </div>
+
+  <div class="form-panel" *ngIf="showForm()">
+    <h3>{{ editingId() ? 'Edit ' + title.slice(0,-1) : 'New ' + title.slice(0,-1) }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field">
+          <label>Name</label>
+          <input formControlName="name" placeholder="Name…" />
+        </div>
+        <div class="field field-full">
+          <label>Notes</label>
+          <input formControlName="notes" placeholder="Optional…" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+          {{ editingId() ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="alert-error" *ngIf="error()">{{ error() }}</div>
+
+  <div class="card" *ngIf="!loading(); else loader">
+    <table class="table" *ngIf="items().length; else empty">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items()">
+          <td class="id-cell">{{ item.id }}</td>
+          <td class="name-cell">{{ item.name }}</td>
+          <td class="notes-cell">{{ item.notes || '—' }}</td>
+          <td class="actions-cell">
+            <button class="btn btn-sm btn-ghost" (click)="edit(item)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="remove(item.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #empty>
+      <div class="empty">No {{ title.toLowerCase() }} found.</div>
+    </ng-template>
+  </div>
+  <ng-template #loader><div class="loading">Loading…</div></ng-template>
+</div>

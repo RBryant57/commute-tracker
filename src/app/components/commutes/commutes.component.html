@@ -1,0 +1,89 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Commutes</h1>
+      <p class="subtitle">{{ commutes().length }} total records</p>
+    </div>
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm() ? '✕ Cancel' : '+ New Commute' }}
+    </button>
+  </div>
+
+  <div class="form-panel" *ngIf="showForm()">
+    <h3>{{ editingId() ? 'Edit Commute' : 'New Commute' }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field">
+          <label>Start Time</label>
+          <input type="datetime-local" formControlName="startTime" />
+        </div>
+        <div class="field">
+          <label>End Time</label>
+          <input type="datetime-local" formControlName="endTime" />
+        </div>
+        <div class="field">
+          <label>Destination</label>
+          <select formControlName="destinationId">
+            <option value="" disabled>Select…</option>
+            <option *ngFor="let d of destinations()" [value]="d.id">{{ d.name }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Delay (seconds)</label>
+          <input type="number" formControlName="delaySeconds" min="0" />
+        </div>
+        <div class="field field-full">
+          <label>Notes</label>
+          <input formControlName="notes" placeholder="Optional notes…" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+          {{ editingId() ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="alert-error" *ngIf="error()">{{ error() }}</div>
+
+  <div class="card" *ngIf="!loading(); else loader">
+    <table class="table" *ngIf="commutes().length; else empty">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Duration</th>
+          <th>Destination</th>
+          <th>Delay</th>
+          <th>Notes</th>
+          <th>Legs</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of commutes()">
+          <td class="id-cell">{{ c.id }}</td>
+          <td>{{ fmt(c.startTime) }}</td>
+          <td>{{ fmt(c.endTime) }}</td>
+          <td><span class="pill pill-blue">{{ dur(c.startTime, c.endTime) | duration }}</span></td>
+          <td>{{ destName(c.destinationId) }}</td>
+          <td>{{ c.delaySeconds ? (c.delaySeconds | duration) : '—' }}</td>
+          <td class="notes-cell">{{ c.notes || '—' }}</td>
+          <td>
+            <a [routerLink]="['/commute-legs']" [queryParams]="{ commuteId: c.id }" class="link">
+              {{ c.commuteLegs?.length ?? '?' }} legs
+            </a>
+          </td>
+          <td class="actions-cell">
+            <button class="btn btn-sm btn-ghost" (click)="edit(c)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="remove(c.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #empty><div class="empty">No commutes found.</div></ng-template>
+  </div>
+  <ng-template #loader><div class="loading">Loading…</div></ng-template>
+</div>
