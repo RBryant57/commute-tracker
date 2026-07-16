@@ -1,12 +1,13 @@
 <nav class="nav">
   <a routerLink="/" class="nav-brand">
-    <span>🚗</span> Commute Tracker
+    <span>🚗</span> CommuteTracker
   </a>
   <div class="nav-main">
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
     <a routerLink="/commutes" routerLinkActive="active">Commutes</a>
     <a routerLink="/commute-entry" routerLinkActive="active">Log Commute</a>
-    <a routerLink="/pass-conditions" routerLinkActive="active">Pass Conditions</a>
+    <a routerLink="/commute-legs" routerLinkActive="active">Legs</a>
+    <a routerLink="/routes" routerLinkActive="active">Routes</a>
 
     <div class="nav-dropdown" [class.open]="refOpen()">
       <button class="nav-dropdown-btn" (click)="refOpen.set(!refOpen())">
@@ -17,8 +18,7 @@
         <a routerLink="/delay-reasons" routerLinkActive="active">Delay Reasons</a>
         <a routerLink="/fare-classes" routerLinkActive="active">Fare Classes</a>
         <a routerLink="/route-types" routerLinkActive="active">Route Types</a>
-        <a routerLink="/commute-legs" routerLinkActive="active">Legs</a>
-        <a routerLink="/routes" routerLinkActive="active">Routes</a>
+        <a routerLink="/pass-conditions" routerLinkActive="active">Pass Conditions</a>
       </div>
     </div>
   </div>

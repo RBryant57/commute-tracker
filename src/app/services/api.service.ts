@@ -22,8 +22,14 @@ export class ApiService {
     return this.http.get<T>(`${this.base}/${path}/${id}`);
   }
 
-  post<T>(path: string, body: any): Observable<T> {
-    return this.http.post<T>(`${this.base}/${path}`, body);
+  post<T>(path: string, body: any, params?: Record<string, any>): Observable<T> {
+    let httpParams = new HttpParams();
+    if (params) {
+      Object.entries(params).forEach(([k, v]) => {
+        if (v != null) httpParams = httpParams.set(k, String(v));
+      });
+    }
+    return this.http.post<T>(`${this.base}/${path}`, body, { params: httpParams });
   }
 
   put<T>(path: string, id: number, body: any): Observable<T> {

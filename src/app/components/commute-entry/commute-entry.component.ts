@@ -4,7 +4,7 @@ import { ReactiveFormsModule, FormBuilder, FormArray, Validators } from '@angula
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import {
-  CommuteService, CommuteLegService, RouteService,
+  CommuteLegService, RouteService,
   DestinationService, DelayReasonService, FareClassService
 } from '../../services/entity.services';
 import { CommuteRoute, Destination, DelayReason, FareClass } from '../../models/models';
@@ -17,7 +17,6 @@ import { CommuteRoute, Destination, DelayReason, FareClass } from '../../models/
   styleUrls: ['./commute-entry.component.css']
 })
 export class CommuteEntryComponent implements OnInit {
-  private commuteSvc = inject(CommuteService);
   private legSvc = inject(CommuteLegService);
   private routeSvc = inject(RouteService);
   private destSvc = inject(DestinationService);
@@ -35,15 +34,33 @@ export class CommuteEntryComponent implements OnInit {
   error = signal<string | null>(null);
 
   form = this.fb.group({
-    startTime: ['', Validators.required],
-    endTime: ['', Validators.required],
-    destinationId: [null as number | null, Validators.required],
-    delaySeconds: [0],
-    notes: [''],
     legs: this.fb.array([])
   });
 
   get legs() { return this.form.get('legs') as FormArray; }
+
+  // Derived commute preview. FormArray/FormGroup state isn't a signal, so we
+  // can't rely on computed() to track it — instead we recompute manually on
+  // every valueChanges emission and store the result in a plain signal.
+  derived = signal<{ start: string | null; end: string | null; destinationId: number | null; delaySeconds: number }>({
+    start: null, end: null, destinationId: null, delaySeconds: 0
+  });
+
+  private recomputeDerived() {
+    const controls = this.legs.controls;
+    if (!controls.length) {
+      this.derived.set({ start: null, end: null, destinationId: null, delaySeconds: 0 });
+      return;
+    }
+    const first = controls[0].value;
+    const last = controls[controls.length - 1].value;
+    const start = first?.startTime || null;
+    const end = last?.endTime || null;
+    const rawDest = last?.destinationId;
+    const destinationId = rawDest != null && rawDest !== '' ? Number(rawDest) : null;
+    const delaySeconds = controls.reduce((sum, c) => sum + (Number(c.value.delaySeconds) || 0), 0);
+    this.derived.set({ start, end, destinationId, delaySeconds });
+  }
 
   ngOnInit() {
     forkJoin({
@@ -59,6 +76,7 @@ export class CommuteEntryComponent implements OnInit {
         this.fareClasses.set(data.fareClasses);
         this.loading.set(false);
         this.addLeg();
+        this.form.valueChanges.subscribe(() => this.recomputeDerived());
       },
       error: () => { this.error.set('Failed to load reference data.'); this.loading.set(false); }
     });
@@ -75,41 +93,68 @@ export class CommuteEntryComponent implements OnInit {
       delaySeconds: [0],
       notes: ['']
     }));
+    this.error.set(null);
+    this.recomputeDerived();
   }
 
   removeLeg(index: number) {
     this.legs.removeAt(index);
+    this.error.set(null);
+    this.recomputeDerived();
+  }
+
+  destName(id: number | null) {
+    if (id == null) return '—';
+    return this.destinations().find(d => d.id === id)?.name ?? '—';
   }
 
   save() {
-    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
-    this.saving.set(true);
     this.error.set(null);
 
-    const { legs, ...commuteFields } = this.form.value as any;
+    if (this.legs.length === 0) {
+      this.error.set('Add at least one leg before completing the commute.');
+      return;
+    }
 
-    this.commuteSvc.create(commuteFields).subscribe({
-      next: (commute: any) => {
-        const legSaves = legs.map((leg: any) =>
-          this.legSvc.create({ ...leg, commuteId: commute.id })
-        );
-        forkJoin(legSaves).subscribe({
-          next: () => {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.error.set('Please fill in all required fields on every leg.');
+      return;
+    }
+
+    this.saving.set(true);
+    const legValues = this.legs.value as any[];
+
+    // Post legs sequentially — the API groups unassigned legs in insertion order.
+    // finalLeg=true on the last one triggers the API to create the Commute record.
+    const postNext = (index: number) => {
+      const leg = {
+        ...legValues[index],
+        routeId:      Number(legValues[index].routeId),
+        destinationId: Number(legValues[index].destinationId),
+        delayReasonId: Number(legValues[index].delayReasonId),
+        fareClassId:   Number(legValues[index].fareClassId),
+        delaySeconds:  Number(legValues[index].delaySeconds) || 0
+      };
+      const isFinal = index === legValues.length - 1;
+
+      this.legSvc.createWithFinalLeg(leg, isFinal).subscribe({
+        next: () => {
+          if (!isFinal) {
+            postNext(index + 1);
+          } else {
             this.saving.set(false);
             this.router.navigate(['/commutes']);
-          },
-          error: () => {
-            this.saving.set(false);
-            this.error.set('Commute created but some legs failed to save. Check the Legs page.');
           }
-        });
-      },
-      error: () => {
-        this.saving.set(false);
-        this.error.set('Failed to create commute.');
-      }
-    });
-  }
+        },
+        error: () => {
+          this.saving.set(false);
+          this.error.set(`Failed to save leg ${index + 1}. Please try again.`);
+        }
+      });
+    };
 
+    postNext(0);
+  }
   cancel() { this.router.navigate(['/commutes']); }
 }

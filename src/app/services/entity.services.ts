@@ -24,6 +24,7 @@ export class CommuteLegService {
   }
   getById(id: number): Observable<CommuteLeg>         { return this.api.getById<CommuteLeg>('commuteLegs', id); }
   create(b: Partial<CommuteLeg>)                      { return this.api.post<CommuteLeg>('commuteLegs', b); }
+  createWithFinalLeg(b: Partial<CommuteLeg>, finalLeg: boolean) { return this.api.post<CommuteLeg>('commuteLegs', b, { finalLeg }); }
   update(id: number, b: Partial<CommuteLeg>)          { return this.api.put<CommuteLeg>('commuteLegs', id, b); }
   delete(id: number)                                  { return this.api.delete('commuteLegs', id); }
 }

@@ -1,18 +1,46 @@
-# Dependencies
+## ---- Angular / Node (commute-tracker2) ----
 node_modules/
-
-# Build output
 dist/
-out-tsc/
-
-# IDE
-.vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Angular cache
 .angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.bak
+*.tsbuildinfo
+
+## ---- .NET (CommuteTrackerService) ----
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+publish/
+*.pubxml
+*.pubxml.user
+appsettings.Development.json
+appsettings.*.local.json
+
+## ---- Visual Studio / VS Code ----
+.vs/
+.vscode/
+*.swp
+
+## ---- Build / deployment output ----
+# Local IIS deploy staging, if you ever stage a copy before moving it
+_deploy/
+
+## ---- Environment & secrets ----
+.env
+.env.*
+*.pfx
+*.key
+
+## ---- OS files ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## ---- Logs ----
+*.log
+logs/
