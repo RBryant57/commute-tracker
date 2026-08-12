@@ -56,7 +56,8 @@ export class CommuteLegsComponent implements OnInit {
     if (qId) this.filterCommuteId.set(+qId);
 
     forkJoin({
-      legs: this.svc.getAll(qId ? +qId : undefined),
+      //legs: this.svc.getAll(qId ? +qId : undefined),
+      legs: qId ? this.svc.getByCommuteId(+qId) : this.svc.getAll(),
       commutes: this.commuteSvc.getAll(),
       routes: this.routeSvc.getAll(),
       destinations: this.destSvc.getAll(),
@@ -77,7 +78,10 @@ export class CommuteLegsComponent implements OnInit {
   }
 
   load() {
-    this.svc.getAll(this.filterCommuteId() ?? undefined).subscribe({ next: d => this.legs.set(d) });
+    //this.svc.getAll(this.filterCommuteId() ?? undefined).subscribe({ next: d => this.legs.set(d) });
+    const id = this.filterCommuteId();
+    const obs = id ? this.svc.getByCommuteId(id) : this.svc.getAll();
+    obs.subscribe({ next: d => this.legs.set(d) });
   }
 
   toggleForm() {
@@ -96,7 +100,7 @@ export class CommuteLegsComponent implements OnInit {
     if (this.form.invalid) return;
     const val = this.form.value as any;
     const id = this.editingId();
-    const obs = id ? this.svc.update(id, val) : this.svc.create(val);
+    const obs = id ? this.svc.update(id, { ...val, id}) : this.svc.create(val);
     obs.subscribe({ next: () => { this.load(); this.toggleForm(); }, error: () => this.error.set('Save failed.') });
   }
 

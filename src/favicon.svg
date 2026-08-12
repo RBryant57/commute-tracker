@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background: rounded square -->
+  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="#16213E"/>
+
+  <!-- Road receding toward the clock -->
+  <polygon points="126,512 386,512 300,318 212,318" fill="#2B3A63"/>
+  <line x1="256" y1="500" x2="256" y2="330" stroke="#F5F1E8" stroke-width="12"
+        stroke-linecap="round" stroke-dasharray="34 26"/>
+
+  <!-- Clock face -->
+  <circle cx="256" cy="246" r="150" fill="#F2A93B" stroke="#16213E" stroke-width="16"/>
+
+  <!-- Clock hands (10:10, classic friendly angle) -->
+  <line x1="256" y1="246" x2="200" y2="213" stroke="#16213E" stroke-width="18" stroke-linecap="round"/>
+  <line x1="256" y1="246" x2="343" y2="196" stroke="#16213E" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="256" cy="246" r="16" fill="#16213E"/>
+</svg>

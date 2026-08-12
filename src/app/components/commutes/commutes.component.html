@@ -4,9 +4,12 @@
       <h1>Commutes</h1>
       <p class="subtitle">{{ commutes().length }} total records</p>
     </div>
-    <button class="btn btn-primary" (click)="toggleForm()">
-      {{ showForm() ? '✕ Cancel' : '+ New Commute' }}
-    </button>
+<button *ngIf="editingId()" class="btn btn-primary" (click)="toggleForm()">
+  ✕ Cancel
+</button>
+<a *ngIf="!editingId()" class="btn btn-primary" routerLink="/commute-entry">
+  + New Commute
+</a>
   </div>
 
   <div class="form-panel" *ngIf="showForm()">

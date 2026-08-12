@@ -22,6 +22,9 @@ export class CommuteLegService {
   getAll(commuteId?: number): Observable<CommuteLeg[]> {
     return this.api.get<CommuteLeg[]>('commuteLegs', commuteId ? { commuteId } : undefined);
   }
+  getByCommuteId(commuteId: number): Observable<CommuteLeg[]> {
+    return this.api.get<CommuteLeg[]>(`commuteLegs/GetCommuteLegByCommuteId/${commuteId}`);
+  }
   getById(id: number): Observable<CommuteLeg>         { return this.api.getById<CommuteLeg>('commuteLegs', id); }
   create(b: Partial<CommuteLeg>)                      { return this.api.post<CommuteLeg>('commuteLegs', b); }
   createWithFinalLeg(b: Partial<CommuteLeg>, finalLeg: boolean) { return this.api.post<CommuteLeg>('commuteLegs', b, { finalLeg }); }

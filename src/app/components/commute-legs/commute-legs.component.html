@@ -104,7 +104,7 @@
           <td>{{ routeName(l.routeId) }}</td>
           <td>{{ destName(l.destinationId) }}</td>
           <td>{{ delayName(l.delayReasonId) }}</td>
-          <td>{{ l.delaySeconds ? (l.delaySeconds | duration) : '—' }}</td>
+          <td [class.ct-status--delay]="l.delaySeconds">{{ l.delaySeconds ? (l.delaySeconds | duration) : '—' }}</td>
           <td>{{ fareName(l.fareClassId) }}</td>
           <td class="notes-cell">{{ l.notes || '—' }}</td>
           <td class="actions-cell">

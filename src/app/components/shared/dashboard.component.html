@@ -65,15 +65,19 @@
 
   <div class="section-title">Reference Data</div>
   <div class="link-grid">
+    <a routerLink="/destinations" class="link-card">
+      <span class="link-icon">📍</span>
+      <span class="link-label">Destinations</span>
+      <span class="link-count">{{ destCount() }}</span>
+    </a>
     <a routerLink="/routes" class="link-card">
       <span class="link-icon">🛣️</span>
       <span class="link-label">Routes</span>
       <span class="link-count">{{ routeCount() }}</span>
     </a>
-    <a routerLink="/destinations" class="link-card">
-      <span class="link-icon">📍</span>
-      <span class="link-label">Destinations</span>
-      <span class="link-count">{{ destCount() }}</span>
+    <a routerLink="/route-types" class="link-card">
+      <span class="link-icon">🚌</span>
+      <span class="link-label">Route Types</span>
     </a>
     <a routerLink="/delay-reasons" class="link-card">
       <span class="link-icon">⏱️</span>
@@ -82,14 +86,6 @@
     <a routerLink="/fare-classes" class="link-card">
       <span class="link-icon">🎫</span>
       <span class="link-label">Fare Classes</span>
-    </a>
-    <a routerLink="/route-types" class="link-card">
-      <span class="link-icon">🚌</span>
-      <span class="link-label">Route Types</span>
-    </a>
-    <a routerLink="/pass-conditions" class="link-card">
-      <span class="link-icon">📋</span>
-      <span class="link-label">Pass Conditions</span>
     </a>
   </div>
 </div>

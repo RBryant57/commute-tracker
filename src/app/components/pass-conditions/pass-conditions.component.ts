@@ -99,7 +99,7 @@ export class PassConditionsComponent implements OnInit {
     if (this.form.invalid) return;
     const val = this.form.value as any;
     const id = this.editingId();
-    const obs = id ? this.svc.update(id, val) : this.svc.create(val);
+    const obs = id ? this.svc.update(id, { ...val, id}) : this.svc.create(val);
     obs.subscribe({ next: () => { this.load(); this.toggleForm(); }, error: () => this.error.set('Save failed.') });
   }
 

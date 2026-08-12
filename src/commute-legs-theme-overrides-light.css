@@ -1,0 +1,145 @@
+/* Retheme the Commute Legs page using tokens from commute-theme.css.
+   Add this AFTER the @import for commute-theme.css in styles.css
+   (either paste below it, or add another @import line for this file). */
+
+.page {
+  background: var(--ct-bg);
+  color: var(--ct-text);
+  font-family: var(--ct-font-body);
+  padding: 24px;
+}
+
+.page-header h1 {
+  font-family: var(--ct-font-display);
+  font-weight: 700;
+  color: var(--ct-text);
+}
+
+.subtitle {
+  color: var(--ct-text-muted);
+}
+
+.btn-primary {
+  background: var(--ct-mode-bus);
+  color: var(--ct-mode-bus-text);
+  font-family: var(--ct-font-display);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--ct-radius-md);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ct-text-muted);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-sm);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--ct-status-delay-text);
+  border: 1px solid var(--ct-status-delay);
+  border-radius: var(--ct-radius-sm);
+}
+
+.form-panel {
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-md);
+  padding: 20px;
+}
+
+.form-panel h3 {
+  font-family: var(--ct-font-display);
+  color: var(--ct-text);
+}
+
+.field label {
+  color: var(--ct-text-muted);
+  font-size: 13px;
+}
+
+.field input,
+.field select {
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  color: var(--ct-text);
+  border-radius: var(--ct-radius-sm);
+}
+
+.alert-error {
+  background: var(--ct-status-delay-bg);
+  color: var(--ct-status-delay-text);
+  border: 1px solid var(--ct-status-delay);
+  border-radius: var(--ct-radius-sm);
+  padding: 10px 14px;
+}
+
+.card {
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-md);
+}
+
+.table {
+  color: var(--ct-text);
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead th {
+  color: var(--ct-text-muted);
+  font-family: var(--ct-font-body);
+  font-weight: 500;
+  text-align: left;
+  border-bottom: 1px solid var(--ct-border);
+  padding: 10px 12px;
+}
+
+.table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ct-border-subtle);
+}
+
+.table tbody tr:hover {
+  background: var(--ct-surface-raised);
+}
+
+.id-cell {
+  color: var(--ct-text-muted);
+  font-family: var(--ct-font-mono);
+}
+
+.pill {
+  font-family: var(--ct-font-mono);
+  font-weight: 600;
+  border-radius: var(--ct-radius-sm);
+  padding: 2px 8px;
+}
+
+.pill-blue {
+  background: var(--ct-mode-rail-bg);
+  color: var(--ct-mode-rail-text);
+}
+
+.notes-cell {
+  color: var(--ct-text-muted);
+}
+
+.empty,
+.loading {
+  color: var(--ct-text-muted);
+  padding: 20px;
+  text-align: center;
+}
+
+/* Delay status coloring, driven by the [class.ct-status--delay] binding
+   added to the delay <td> in the template */
+.ct-status--delay {
+  color: var(--ct-status-delay-text);
+  background: var(--ct-status-delay-bg);
+  font-family: var(--ct-font-mono);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--ct-radius-sm);
+}

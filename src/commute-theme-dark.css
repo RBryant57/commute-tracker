@@ -1,0 +1,96 @@
+/* CommuteTracker — bold theme tokens
+   1. Add the font <link> tags to src/index.html <head> (see note below).
+   2. Import or paste this file's contents into src/styles.css.
+*/
+
+:root {
+  /* Core surfaces */
+  --ct-ink: #12141C;
+  --ct-panel: #1B1E2A;
+  --ct-panel-raised: #232739;
+  --ct-border: #2E3346;
+
+  /* Text */
+  --ct-text: #F4F2EC;
+  --ct-text-muted: #B8C0D4;
+
+  /* Mode accents — one bold hue per commute leg type, echoing transit
+     signage / metro line colors so a leg's mode is legible at a glance. */
+  --ct-mode-bus: #FFB627;
+  --ct-mode-rail: #00C2A8;
+  --ct-mode-walk: #6FCF97;
+  --ct-mode-bike: #9B6BFF;
+  --ct-mode-car: #FF7A45;
+
+  /* Status accents */
+  --ct-status-ontime: #00C2A8;
+  --ct-status-delay: #FF5A5F;
+  --ct-status-warning: #FFB627;
+
+  /* Typography */
+  --ct-font-display: 'Space Grotesk', sans-serif;
+  --ct-font-body: 'Inter', sans-serif;
+  --ct-font-mono: 'IBM Plex Mono', monospace;
+
+  /* Radius scale */
+  --ct-radius-sm: 6px;
+  --ct-radius-md: 12px;
+  --ct-radius-lg: 20px;
+}
+
+/* ---- Base app shell ---- */
+
+.ct-app-bg {
+  background: var(--ct-ink);
+  color: var(--ct-text);
+  font-family: var(--ct-font-body);
+}
+
+/* ---- Commute leg card ----
+   Left-border color signals mode; swap with a modifier class. */
+
+.ct-card {
+  background: var(--ct-panel);
+  border-radius: 0 var(--ct-radius-md) var(--ct-radius-md) 0;
+  border-left: 4px solid var(--ct-mode-bus);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ct-card--rail { border-left-color: var(--ct-mode-rail); }
+.ct-card--walk { border-left-color: var(--ct-mode-walk); }
+.ct-card--bike { border-left-color: var(--ct-mode-bike); }
+.ct-card--car  { border-left-color: var(--ct-mode-car); }
+
+/* ---- Departure-board style duration/time readout ---- */
+
+.ct-duration {
+  font-family: var(--ct-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ---- Primary action button ---- */
+
+.ct-btn-primary {
+  background: var(--ct-mode-bus);
+  color: #412402; /* dark shade of the accent family for contrast on the fill */
+  font-family: var(--ct-font-display);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--ct-radius-md);
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+/* ---- Status text ---- */
+
+.ct-status--delay {
+  color: var(--ct-status-delay);
+}
+
+.ct-status--ontime {
+  color: var(--ct-status-ontime);
+}

@@ -1,18 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+@import url('commute-theme-olive.css');
+@import url('commute-legs-theme-overrides-olive.css');
 
 :root {
-  --bg:            #f0f2f5;
-  --card-bg:       #ffffff;
-  --text:          #0f1923;
-  --text-muted:    #64748b;
-  --border:        #e2e8f0;
-  --border-subtle: #f1f5f9;
-  --row-hover:     #f8fafc;
-  --input-bg:      #f8fafc;
-  --accent:        #0f62fe;
-  --accent-bg:     #eef4ff;
-  --danger:        #da1e28;
-  --danger-bg:     #fff1f1;
+  --bg:            var(--ct-bg);
+  --card-bg:       var(--ct-surface);
+  --text:          var(--ct-text);
+  --text-muted:    var(--ct-text-muted);
+  --border:        var(--ct-border);
+  --border-subtle: var(--ct-border-subtle);
+  --row-hover:     var(--ct-surface-raised);
+  --input-bg:      var(--ct-surface);
+  --accent:        var(--ct-mode-bus);
+  --accent-bg:     var(--ct-mode-bus-bg);
+  --danger:        var(--ct-status-delay);
+  --danger-bg:     var(--ct-status-delay-bg);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
