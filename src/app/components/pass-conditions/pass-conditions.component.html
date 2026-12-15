@@ -44,6 +44,9 @@
           <input formControlName="notes" placeholder="Optional…" />
         </div>
       </div>
+      <div class="alert-error" *ngIf="form.errors?.['delayReasonRequired']">
+        This pass took longer than usual, so a delay reason other than "None" is required.
+      </div>
       <div class="form-actions">
         <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
           {{ editingId() ? 'Update' : 'Create' }}
@@ -72,7 +75,7 @@
       <tbody>
         <tr *ngFor="let c of sorted()">
           <td class="id-cell">{{ c.id }}</td>
-          <td>{{ fmtDate(c.date) }}</td>
+          <td>{{ fmtDateTime(c.date) }}</td>
           <td>{{ routeName(c.routeId) }}</td>
           <td>{{ c.minutes }}m</td>
           <td>{{ c.usualMinutes }}m</td>

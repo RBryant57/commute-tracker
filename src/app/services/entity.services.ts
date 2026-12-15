@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
 import {
   Commute, CommuteLeg, CommuteRoute, Destination,
-  DelayReason, FareClass, PassCondition, RouteType
+  DelayReason, FareClass, PassCondition, RouteType, ServiceInfo
 } from '../models/models';
 
 @Injectable({ providedIn: 'root' })
@@ -90,4 +90,10 @@ export class RouteTypeService {
   create(b: Partial<RouteType>)                       { return this.api.post<RouteType>('routeTypes', b); }
   update(id: number, b: Partial<RouteType>)           { return this.api.put<RouteType>('routeTypes', id, b); }
   delete(id: number)                                  { return this.api.delete('routeTypes', id); }
+}
+
+@Injectable({ providedIn: 'root' })
+export class ServiceInfoService {
+  private api = inject(ApiService);
+  get(): Observable<ServiceInfo>                      { return this.api.get<ServiceInfo>('serviceInfo'); }
 }

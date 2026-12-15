@@ -41,5 +41,9 @@ export const routes: Routes = [
     path: 'pass-conditions',
     loadComponent: () => import('./components/pass-conditions/pass-conditions.component').then(m => m.PassConditionsComponent)
   },
+  {
+    path: 'service-info',
+    loadComponent: () => import('./components/service-info/service-info.component').then(m => m.ServiceInfoComponent)
+  },
   { path: '**', redirectTo: '' }
 ];

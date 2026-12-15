@@ -1,0 +1,58 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Service Info</h1>
+      <p class="subtitle">API version and database connection</p>
+    </div>
+    <button class="btn btn-primary" (click)="load()" [disabled]="loading()">↻ Refresh</button>
+  </div>
+
+  <div class="alert-error" *ngIf="error()">{{ error() }}</div>
+
+  <ng-container *ngIf="!loading(); else loader">
+    <ng-container *ngIf="info() as i">
+
+      <div class="section-title">Service</div>
+      <div class="card">
+        <table class="table">
+          <tbody>
+            <tr><td class="key">Name</td><td>{{ i.service.name }}</td></tr>
+            <tr><td class="key">Version</td><td><span class="pill pill-blue">{{ i.service.version }}</span></td></tr>
+            <tr *ngIf="i.service.commit"><td class="key">Commit</td><td>{{ i.service.commit }}</td></tr>
+            <tr><td class="key">Built</td><td>{{ fmtDateTime(i.service.builtUtc ?? '') }}</td></tr>
+            <tr><td class="key">Environment</td><td>{{ i.service.environment }}</td></tr>
+            <tr><td class="key">Runtime</td><td>{{ i.service.framework }}</td></tr>
+            <tr><td class="key">Host</td><td>{{ i.service.machineName }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">Database</div>
+      <div class="alert-error" *ngIf="i.database.error">{{ i.database.error }}</div>
+      <div class="card">
+        <table class="table">
+          <tbody>
+            <tr>
+              <td class="key">Status</td>
+              <td>
+                <span class="pill" [class.pill-green]="i.database.connected" [class.pill-red]="!i.database.connected">
+                  {{ i.database.connected ? 'Connected' : 'Not connected' }}
+                </span>
+                <span class="muted"> {{ i.database.responseMs }} ms</span>
+              </td>
+            </tr>
+            <tr><td class="key">Server</td><td>{{ i.database.server }}</td></tr>
+            <tr><td class="key">Database</td><td>{{ i.database.name }}</td></tr>
+            <tr><td class="key">Authentication</td><td>{{ i.database.authentication }}</td></tr>
+            <tr><td class="key">Encrypted</td><td>{{ i.database.encrypt ? 'Yes' : 'No' }}</td></tr>
+            <tr><td class="key">Provider</td><td>{{ i.database.provider }}</td></tr>
+            <tr><td class="key">Server version</td><td>{{ i.database.serverVersion || '—' }}</td></tr>
+            <tr><td class="key">Edition</td><td>{{ i.database.edition || '—' }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </ng-container>
+  </ng-container>
+  <ng-template #loader><div class="loading">Loading…</div></ng-template>
+</div>

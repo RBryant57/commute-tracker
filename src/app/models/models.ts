@@ -68,6 +68,31 @@ export interface Commute {
   commuteLegs?: CommuteLeg[];
 }
 
+export interface ServiceInfo {
+  service: {
+    name: string;
+    version: string;
+    commit: string | null;
+    assemblyVersion: string;
+    builtUtc: string | null;
+    environment: string;
+    framework: string;
+    machineName: string;
+  };
+  database: {
+    server: string;
+    name: string;
+    provider: string;
+    authentication: string;
+    encrypt: boolean;
+    connected: boolean;
+    responseMs: number;
+    serverVersion: string | null;
+    edition: string | null;
+    error: string | null;
+  };
+}
+
 export interface PassCondition {
   id: number;
   date: string;

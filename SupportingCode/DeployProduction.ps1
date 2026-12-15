@@ -35,7 +35,7 @@ if (-not (Test-Path $SourcePath)) {
 
 # --- Optional: recycle the IIS app pool first to release file locks ---
  Import-Module WebAdministration
- $AppPoolName = "YCDWebs"
+ $AppPoolName = "CommuteTrackerService"
  Restart-WebAppPool -Name $AppPoolName
 
 # --- Ensure destination exists ---
