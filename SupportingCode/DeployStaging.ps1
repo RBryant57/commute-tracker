@@ -1,5 +1,11 @@
 ﻿cls
 
+# --- Pre-flight: IIS app pool management needs an elevated (administrator) PowerShell ---
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+    throw "This script must run in an elevated PowerShell (Run as administrator). Nothing was changed."
+}
+
 <#
 .SYNOPSIS
     Builds the commute-tracker (Angular) app for staging and moves the output into the IIS sub-application folder.
