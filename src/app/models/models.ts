@@ -68,6 +68,11 @@ export interface Commute {
   commuteLegs?: CommuteLeg[];
 }
 
+/** Body for POST /api/Commutes: the commute is built server-side from its legs. */
+export interface NewCommute {
+  legs: Partial<CommuteLeg>[];
+}
+
 export interface ServiceInfo {
   service: {
     name: string;

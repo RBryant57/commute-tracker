@@ -100,8 +100,8 @@ export class CommuteLegsComponent implements OnInit {
     if (this.form.invalid) return;
     const val = this.form.value as any;
     const id = this.editingId();
-    const obs = id ? this.svc.update(id, { ...val, id}) : this.svc.create(val);
-    obs.subscribe({ next: () => { this.load(); this.toggleForm(); }, error: () => this.error.set('Save failed.') });
+    if (!id) return; // legs are created with their commute (commute-entry page)
+    this.svc.update(id, { ...val, id }).subscribe({ next: () => { this.load(); this.toggleForm(); }, error: () => this.error.set('Save failed.') });
   }
 
   remove(id: number) {

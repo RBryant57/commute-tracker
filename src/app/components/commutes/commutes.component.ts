@@ -66,10 +66,10 @@ export class CommutesComponent implements OnInit {
 
   save() {
     if (this.form.invalid) return;
-    const val = this.form.value as any;
     const id = this.editingId();
-    const obs = id ? this.svc.update(id, val) : this.svc.create(val);
-    obs.subscribe({ next: () => { this.load(); this.toggleForm(); }, error: () => this.error.set('Save failed.') });
+    if (!id) return; // new commutes are created on the commute-entry page
+    const val = { ...(this.form.value as any), id };
+    this.svc.update(id, val).subscribe({ next: () => { this.load(); this.toggleForm(); }, error: () => this.error.set('Save failed.') });
   }
 
   remove(id: number) {

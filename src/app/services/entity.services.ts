@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
 import {
-  Commute, CommuteLeg, CommuteRoute, Destination,
+  Commute, NewCommute, CommuteLeg, CommuteRoute, Destination,
   DelayReason, FareClass, PassCondition, RouteType, ServiceInfo
 } from '../models/models';
 
@@ -11,7 +11,8 @@ export class CommuteService {
   private api = inject(ApiService);
   getAll(): Observable<Commute[]>            { return this.api.get<Commute[]>('commutes'); }
   getById(id: number): Observable<Commute>   { return this.api.getById<Commute>('commutes', id); }
-  create(b: Partial<Commute>)                { return this.api.post<Commute>('commutes', b); }
+  /** Creates a commute together with all of its legs in one request (all-or-nothing). */
+  create(b: NewCommute)                      { return this.api.post<Commute>('commutes', b); }
   update(id: number, b: Partial<Commute>)    { return this.api.put<Commute>('commutes', id, b); }
   delete(id: number)                         { return this.api.delete('commutes', id); }
 }
@@ -26,8 +27,7 @@ export class CommuteLegService {
     return this.api.get<CommuteLeg[]>(`commuteLegs/GetCommuteLegByCommuteId/${commuteId}`);
   }
   getById(id: number): Observable<CommuteLeg>         { return this.api.getById<CommuteLeg>('commuteLegs', id); }
-  create(b: Partial<CommuteLeg>)                      { return this.api.post<CommuteLeg>('commuteLegs', b); }
-  createWithFinalLeg(b: Partial<CommuteLeg>, finalLeg: boolean) { return this.api.post<CommuteLeg>('commuteLegs', b, { finalLeg }); }
+  // No create(): legs are created with their commute via CommuteService.create.
   update(id: number, b: Partial<CommuteLeg>)          { return this.api.put<CommuteLeg>('commuteLegs', id, b); }
   delete(id: number)                                  { return this.api.delete('commuteLegs', id); }
 }

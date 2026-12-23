@@ -5,13 +5,11 @@
       <p class="subtitle" *ngIf="filterCommuteId()">Commute #{{ filterCommuteId() }} · {{ legs().length }} legs</p>
       <p class="subtitle" *ngIf="!filterCommuteId()">{{ legs().length }} total records</p>
     </div>
-    <button class="btn btn-primary" (click)="toggleForm()">
-      {{ showForm() ? '✕ Cancel' : '+ New Leg' }}
-    </button>
+    <button *ngIf="showForm()" class="btn btn-primary" (click)="toggleForm()">✕ Cancel</button>
   </div>
 
   <div class="form-panel" *ngIf="showForm()">
-    <h3>{{ editingId() ? 'Edit Leg' : 'New Leg' }}</h3>
+    <h3>Edit Leg</h3>
     <form [formGroup]="form" (ngSubmit)="save()">
       <div class="form-grid">
         <div class="field">
@@ -68,7 +66,7 @@
       </div>
       <div class="form-actions">
         <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
-          {{ editingId() ? 'Update' : 'Create' }}
+          Update
         </button>
       </div>
     </form>
